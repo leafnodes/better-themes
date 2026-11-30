@@ -1,0 +1,150 @@
+/**
+ * @name FlirtWorks Galaxy
+ * @description Deep-space galaxy theme styled after flirtworks.co (lightweight: no blur, no animations)
+ * @version 2.0.0
+ * @author FlirtWorks
+ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ===== CONFIG: change any value here ===== */
+:root {
+
+  /* Fonts */
+  --fw-font-head: "Orbitron"; /* Heading font */
+  --fw-font-body: "Exo 2"; /* Body font */
+  --fw-font-mono: "JetBrains Mono"; /* Code font */
+  --fw-weight: 400; /* Body weight */
+  --fw-head-weight: 700; /* Heading weight */
+  --fw-letter: 0.04em; /* Heading letter spacing */
+  --fw-head-transform: none; /* Heading case */
+
+  /* Backgrounds */
+  --fw-space-0: #05040f; /* Deepest background */
+  --fw-space-1: #0a0820; /* Chat background */
+  --fw-space-2: #100d2b; /* Sidebars / panels */
+  --fw-space-3: #19143d; /* Hover / raised */
+  --fw-glow: 0.10; /* Background glow strength */
+
+  /* Accents */
+  --fw-violet: #5a3cb0; /* Primary accent */
+  --fw-pink: #a8286a; /* Secondary accent */
+  --fw-cyan: #1d9bb5; /* Highlight accent */
+  --fw-link: #1d9bb5; /* Links and mentions */
+  --fw-select: #a8286a; /* Selection / active channel bar */
+  --fw-badge: #a8286a; /* Notification badge */
+  --fw-btn-from: #5a3cb0; /* Button gradient start */
+  --fw-btn-to: #a8286a; /* Button gradient end */
+  --fw-pill-from: #1d9bb5; /* Server pill top */
+  --fw-pill-to: #5a3cb0; /* Server pill bottom */
+
+  /* Text */
+  --fw-text: #e1ddf5; /* Main text */
+  --fw-muted: #8d86bb; /* Muted text */
+
+  /* Shape */
+  --fw-radius: 10px; /* Corner roundness */
+  --fw-border: 0.18; /* Border visibility */
+}
+
+/* ===== Mapping to Discord variables (no need to edit below; edit the CONFIG block above) ===== */
+.theme-dark, .theme-darker, .theme-light, .theme-midnight {
+  --background-base-lowest: var(--fw-space-0);
+  --background-base-lower: var(--fw-space-0);
+  --background-base-low: var(--fw-space-2);
+  --background-surface-high: var(--fw-space-2);
+  --background-surface-higher: var(--fw-space-3);
+  --background-surface-highest: var(--fw-space-3);
+  --chat-background-default: var(--fw-space-1);
+  --background-primary: var(--fw-space-1);
+  --background-secondary: var(--fw-space-2);
+  --background-secondary-alt: var(--fw-space-2);
+  --background-tertiary: var(--fw-space-0);
+  --background-floating: var(--fw-space-2);
+  --background-accent: var(--fw-space-3);
+  --background-modifier-hover: color-mix(in srgb, var(--fw-violet) 14%, transparent);
+  --background-modifier-selected: color-mix(in srgb, var(--fw-violet) 26%, transparent);
+  --background-modifier-active: color-mix(in srgb, var(--fw-violet) 34%, transparent);
+  --channeltextarea-background: var(--fw-space-2);
+  --input-background: var(--fw-space-0);
+  --scrollbar-thin-thumb: var(--fw-violet);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: var(--fw-violet);
+  --scrollbar-auto-track: var(--fw-space-1);
+  --text-default: var(--fw-text);
+  --text-normal: var(--fw-text);
+  --text-muted: var(--fw-muted);
+  --header-primary: var(--fw-text);
+  --header-secondary: var(--fw-muted);
+  --interactive-normal: var(--fw-muted);
+  --interactive-hover: var(--fw-text);
+  --interactive-active: var(--fw-text);
+  --channels-default: var(--fw-muted);
+  --text-link: var(--fw-link);
+  --brand-500: var(--fw-violet);
+  --brand-360: var(--fw-violet);
+  --brand-experiment: var(--fw-violet);
+  --brand-experiment-560: var(--fw-violet);
+  --brand-experiment-600: var(--fw-violet);
+  --mention-foreground: var(--fw-link);
+  --mention-background: color-mix(in srgb, var(--fw-link) 16%, transparent);
+  --focus-primary: var(--fw-link);
+  --border-subtle: color-mix(in srgb, var(--fw-violet) calc(var(--fw-border) * 100%), transparent);
+  --font-primary: var(--fw-font-body);
+  --font-display: var(--fw-font-head);
+  --font-headline: var(--fw-font-head);
+  --font-code: var(--fw-font-mono);
+}
+
+/* ---- Fonts ---- */
+body, button, input, textarea, select { font-family: var(--fw-font-body), sans-serif; }
+body { font-weight: var(--fw-weight); }
+h1, h2, h3, [class*="title_"], [class*="header_"], [class*="name_"][class*="container_"] {
+  font-family: var(--fw-font-head), sans-serif;
+  font-weight: var(--fw-head-weight);
+  letter-spacing: var(--fw-letter);
+}
+[class*="title_"][class*="container_"] h1, [class*="headerText_"], [class*="sidebar_"] h2 {
+  text-transform: var(--fw-head-transform);
+}
+code, pre, [class*="markup_"] code { font-family: var(--fw-font-mono), monospace; }
+
+/* ---- Chat background glow (static gradients, cheap on GPU) ---- */
+[class*="chatContent_"], [class*="chat_"] {
+  background:
+    radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--fw-violet) calc(var(--fw-glow) * 100%), transparent), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--fw-pink) calc(var(--fw-glow) * 60%), transparent), transparent 50%),
+    var(--fw-space-1);
+}
+
+/* ---- Server list pill ---- */
+[class*="pill_"] > span { background: linear-gradient(180deg, var(--fw-pill-from), var(--fw-pill-to)); }
+
+/* ---- Sidebar ---- */
+[class*="sidebar_"] {
+  border-right: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, var(--fw-space-2), var(--fw-space-0));
+}
+[class*="modeSelected_"] { box-shadow: inset 2px 0 0 var(--fw-select); }
+
+/* ---- Message box ---- */
+[class*="channelTextArea_"] { border: 1px solid var(--border-subtle); border-radius: var(--fw-radius); }
+[class*="channelTextArea_"]:focus-within {
+  border-color: var(--fw-violet);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fw-violet) 40%, transparent);
+}
+
+/* ---- Buttons ---- */
+[class*="lookFilled_"][class*="colorBrand_"] {
+  background: linear-gradient(135deg, var(--fw-btn-from), var(--fw-btn-to));
+  border: none; color: #fff; border-radius: calc(var(--fw-radius) * 0.6);
+}
+[class*="lookFilled_"][class*="colorBrand_"]:hover { filter: brightness(1.15); }
+
+/* ---- Badges, header, members ---- */
+[class*="numberBadge_"] { background: var(--fw-badge) !important; color: #fff; }
+[class*="title_"][class*="container_"] { border-bottom: 1px solid var(--border-subtle); box-shadow: none; }
+[class*="members_"] { background: var(--fw-space-2); border-left: 1px solid var(--border-subtle); }
+
+/* ---- Selection + scrollbars ---- */
+::selection { background: color-mix(in srgb, var(--fw-select) 40%, transparent); }
+::-webkit-scrollbar-thumb { border-radius: var(--fw-radius); }
